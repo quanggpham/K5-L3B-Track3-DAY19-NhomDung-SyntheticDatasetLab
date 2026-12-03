@@ -1,0 +1,63 @@
+{
+  "total_runs": 108,
+  "kept": 50,
+  "rejected": 58,
+  "pass_rate": 0.46296296296296297,
+  "rejected_by_reason": {
+    "bad format": 8,
+    "no answer found": 21,
+    "stale task": 0,
+    "wrong": 29
+  },
+  "by_difficulty": {
+    "0": {
+      "runs": 36,
+      "pass": 27,
+      "pass_rate": 0.75
+    },
+    "1": {
+      "runs": 36,
+      "pass": 13,
+      "pass_rate": 0.3611111111111111
+    },
+    "2": {
+      "runs": 36,
+      "pass": 10,
+      "pass_rate": 0.2777777777777778
+    }
+  },
+  "tasks": {
+    "all_pass": 2,
+    "all_fail": 4,
+    "mixed": 21
+  },
+  "k_by_task": {
+    "inventory-v1-10": 4,
+    "inventory-v1-11": 4,
+    "inventory-v1-12": 4,
+    "inventory-v1-13": 4,
+    "inventory-v1-14": 4,
+    "inventory-v1-15": 4,
+    "inventory-v1-16": 4,
+    "inventory-v1-17": 4,
+    "inventory-v1-18": 4,
+    "inventory-v1-19": 4,
+    "inventory-v1-20": 4,
+    "inventory-v1-21": 4,
+    "inventory-v1-22": 4,
+    "inventory-v1-23": 4,
+    "inventory-v1-24": 4,
+    "inventory-v1-25": 4,
+    "inventory-v1-26": 4,
+    "inventory-v1-27": 4,
+    "inventory-v1-28": 4,
+    "inventory-v1-29": 4,
+    "inventory-v1-30": 4,
+    "inventory-v1-31": 4,
+    "inventory-v1-32": 4,
+    "inventory-v1-33": 4,
+    "inventory-v1-34": 4,
+    "inventory-v1-35": 4,
+    "inventory-v1-36": 4
+  }
+}

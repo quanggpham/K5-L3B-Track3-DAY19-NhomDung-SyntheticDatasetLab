@@ -1,0 +1,46 @@
+{
+  "total_runs": 40,
+  "kept": 36,
+  "rejected": 4,
+  "pass_rate": 0.9,
+  "rejected_by_reason": {
+    "bad format": 0,
+    "no answer found": 1,
+    "stale task": 0,
+    "wrong": 3
+  },
+  "by_difficulty": {
+    "0": {
+      "runs": 16,
+      "pass": 15,
+      "pass_rate": 0.9375
+    },
+    "1": {
+      "runs": 12,
+      "pass": 12,
+      "pass_rate": 1.0
+    },
+    "2": {
+      "runs": 12,
+      "pass": 9,
+      "pass_rate": 0.75
+    }
+  },
+  "tasks": {
+    "all_pass": 6,
+    "all_fail": 0,
+    "mixed": 4
+  },
+  "k_by_task": {
+    "inventory-v1-0": 4,
+    "inventory-v1-1": 4,
+    "inventory-v1-2": 4,
+    "inventory-v1-3": 4,
+    "inventory-v1-4": 4,
+    "inventory-v1-5": 4,
+    "inventory-v1-6": 4,
+    "inventory-v1-7": 4,
+    "inventory-v1-8": 4,
+    "inventory-v1-9": 4
+  }
+}
