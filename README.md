@@ -1,12 +1,14 @@
 # LAB 19 · Dataset bài toán tồn kho
 
-Nhóm sinh các bài toán tồn kho nhiều bước bằng tiếng Việt. Mỗi bài hỏi số sản phẩm mỗi người nhận sau khi cửa hàng nhập thêm, bán bớt rồi chia đều. Đáp số nguyên cho phép nhóm chấm tự động và xem cùng một đề có lượt model làm đúng, có lượt làm sai. Xem [đề bài lab](LAB.md).
+Nhóm sinh các bài toán tồn kho nhiều bước bằng tiếng Việt. Mỗi bài hỏi số sản phẩm mỗi người nhận sau khi cửa hàng nhập thêm, bán bớt rồi chia đều. Đáp số nguyên cho phép nhóm chấm tự động và xem cùng một đề có lượt model làm đúng, có lượt làm sai.
 
-Nguyễn Trọng Khiêm phụ trách environment và verifier. Phạm Quang Dũng phụ trách pipeline, dataset và README. Phân công nằm trong `tasks.md`.
+Nguyễn Trọng Khiêm phụ trách environment và verifier. Phạm Quang Dũng phụ trách pipeline, dataset và README. Mục cá nhân của từng người nằm trong [`TEAM.md`](TEAM.md).
 
 ## Environment và verifier
 
 `env.reset(seed)` trả lại cùng đề với cùng seed, gồm `task_id` dạng `inventory-v1-{seed}`, `seed`, `question`, `answer` và các số liệu của bài. Nhóm dùng `seed % 3` để chọn độ khó. Nhóm chọn trước số sản phẩm mỗi người nhận rồi tính ngược số đã bán, nên phép chia cuối luôn chia hết.
+
+Environment chỉ có một bước. Action là toàn bộ câu trả lời của model cho prompt dựng từ `question`. Không có `step` nhiều lượt, không có tool. Verifier chấm ngay trên câu trả lời đó.
 
 `verifier.py` đọc dòng riêng `ANSWER:` cuối cùng, bỏ khoảng trắng hai đầu và chấp nhận cả chữ hoa lẫn chữ thường ở tiền tố. Đáp án phải khớp `-?\d+`. Verifier có bốn lý do chấm.
 
@@ -101,6 +103,6 @@ python -B stats.py --kept "$check/kept.jsonl" --rejected "$check/rejected.jsonl"
 - `stats.py` đếm theo lý do, độ khó và đề.
 - `tests/test_environment_verifier.py` kiểm tra sinh đề, solver và verifier.
 - `data/` chứa raw, kept, rejected và stats của lượt chính và hai pilot (`pilot_*` cho 3B, `pilot15_*` cho 1.5B).
-- `TEAM.md` có mục cá nhân của từng thành viên, `tasks.md` ghi phân công và quy ước.
+- `TEAM.md` có thông tin nhóm và mục cá nhân của từng thành viên.
 
 Nhóm dùng Claude Code để điều phối và rà soát. Codex gpt-6.2-sol viết `contract_data.py`, `run.py`, `filter.py`, `stats.py` và README này. Mỗi thành viên ghi phần dùng AI của mình trong `TEAM.md`.
