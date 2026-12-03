@@ -24,7 +24,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
 |   1 | Nguyễn Trọng Khiêm | 2A202604109 | A · Environment + Verifier |
-|   2 | Phạm Quang Dũng |      | B · Pipeline sinh + Dataset + README |
+|   2 | Phạm Quang Dũng | 2A202603896 | B · Pipeline sinh + Dataset + README |
 |   3 |           |      |     |
 
 ## Cá nhân
@@ -50,16 +50,23 @@ Environment, verifier, lời giải tham chiếu và test trong [`contract_env.p
 - `python -X utf8 -B -W error -m unittest discover -s tests -v` chạy 12 test. Bộ test đối chiếu đáp án với solver trên 300 seed.
 - `python -X utf8 -B filter.py` và `python -X utf8 -B stats.py` chấm lại dataset chính từ [`data/raw.jsonl`](data/raw.jsonl). Kết quả có 108 lượt, giữ 50 và loại 58. Các lệnh kiểm tra phần A dùng output đã lưu.
 
-## HoVaTen-MSSV
+## PhamQuangDung-2A202603896
 
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Phần 2 (sinh, chấm, lọc) và README: [`contract_data.py`](contract_data.py), [`run.py`](run.py), [`filter.py`](filter.py), [`stats.py`](stats.py), thư mục [`data/`](data/) và [`README.md`](README.md).
 
 ### Đóng góp cụ thể
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+- Chốt prompt và format bản ghi thô trong `contract_data.py`. Prompt sửa hai lần. Bản đầu để câu dặn và `ANSWER:` chung một dòng, model 3B chép cả câu dặn nên verifier trả `no answer found`. Bản thứ hai làm 3B bỏ hẳn phần giải, trả `ANSWER: 48` rồi `78` trong khi đáp án là 67. Bản hiện tại yêu cầu giải từng bước trước rồi mới ghi dòng `ANSWER:`.
+- Pilot seed 0–9, mỗi seed 4 lượt: `qwen2.5:3b` PASS 36/40, có 6/10 đề toàn PASS nên quá dễ. `qwen2.5:1.5b` PASS 22/40, có 8/10 đề vừa PASS vừa FAIL, nên nhóm chọn 1.5B.
+- Lượt chính seed 10–36, `k=4`: sinh 108, giữ 50, loại 58. Lý do loại: 29 `wrong`, 21 `no answer found`, 8 `bad format`, 0 `stale task`. `filter.py` loại `stale task` khi đề sinh lại từ seed khác với đề trong bản ghi.
+- Ca thử lừa tìm từ dữ liệu thật: model ghi thêm chữ sau dòng `ANSWER: 67` vẫn PASS, nhóm chấp nhận vì đáp số vẫn rõ. Model ghi `Đáp án: 44` bị chấm `no answer found`, nhóm giữ luật đã chốt và báo thêm tỉ lệ 50/79 trên các lượt có dòng `ANSWER:` hợp lệ. `ANSWER: １３` (chữ số toàn chiều rộng) vẫn PASS, chưa vá.
+- Dùng Claude Code để điều phối và rà soát. Codex gpt-6.2-sol viết `contract_data.py`, `run.py`, `filter.py`, `stats.py` và README.
 
 ### Bằng chứng
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+- Commit `2d6241a` (contract dữ liệu), `da5f547` (sửa prompt), `a52c393` (pipeline sinh, lọc, thống kê), `db6e1ee` (dữ liệu pilot và lượt chính).
+- Tính lại số liệu từ output đã lưu: `python -B filter.py` rồi `python -B stats.py` ra 108 lượt, giữ 50, loại 58, khớp [`data/stats.json`](data/stats.json).
+- Sinh lại: `python run.py --start 10 --n 27 --k 4 --model qwen2.5:1.5b` cần Ollama cục bộ. Output có thể khác trên máy khác dù cùng seed, nên số trong README tính từ [`data/raw.jsonl`](data/raw.jsonl) đã commit.
+- Chưa làm: chưa chấm tay mẫu nào để đo độ chính xác của verifier.
