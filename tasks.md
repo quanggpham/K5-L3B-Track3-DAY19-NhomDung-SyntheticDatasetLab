@@ -60,18 +60,18 @@ ANSWER: <số nguyên>
 ### Phút 0–10 · Cả hai
 - [x] Chọn task: **bài toán chữ nhiều bước, đáp án số nguyên**
 - [x] Chốt format output (mục "Format output (đã chốt)")
-- [ ] Ghi task vào `TEAM.md`
-- [ ] **A** viết `contract_env.py`
+- [x] Ghi task vào `TEAM.md`
+- [x] **A** viết `contract_env.py`
 - [ ] **B** viết `contract_data.py`, rồi dựng model (Ollama / Colab / free tier), chạy thử 1 prompt
 - [ ] Duyệt chéo hai file contract, commit
 
 ### Phút 10–45 · Song song
 **A**
-- [ ] `reset(seed)`: sinh task, cùng seed ra cùng task
-- [ ] `verify()`: PASS/FAIL kèm lý do cụ thể
-- [ ] `solver_ref.py`: lời giải tham chiếu, chứng minh task giải được
-- [ ] Test: lời giải đúng → PASS, vài output sai rõ ràng → FAIL
-- [ ] Push env + verifier v1
+- [x] `reset(seed)`: sinh task, cùng seed ra cùng task
+- [x] `verify()`: PASS/FAIL kèm lý do cụ thể
+- [x] `solver_ref.py`: lời giải tham chiếu, chứng minh task giải được
+- [x] Test: lời giải đúng → PASS, vài output sai rõ ràng → FAIL
+- [x] Push env + verifier v1
 
 **B**
 - [ ] Stub `reset`/`verify` giả để code pipeline trước
@@ -82,7 +82,7 @@ ANSWER: <số nguyên>
 
 ### Phút 45–75 · Song song
 **A**
-- [ ] Xem pass rate pilot, chỉnh độ khó nếu *p* quá cao hoặc quá thấp
+- [x] Xem pass rate pilot, chỉnh độ khó nếu *p* quá cao hoặc quá thấp
 - [ ] Vá các lỗ hổng B tìm được, mỗi lỗ hổng thêm một test
 - [ ] Viết đoạn "verifier kiểm gì + ca đã thử lừa + cách vá" gửi B
 
@@ -93,8 +93,8 @@ ANSWER: <số nguyên>
 
 ### Phút 75–95 · Song song
 **A**
-- [ ] Clone sạch, chạy lại từ đầu, kiểm số khớp README
-- [ ] Viết mục cá nhân trong `TEAM.md`
+- [ ] Clone sạch, chấm lại từ dữ liệu thô và kiểm số khớp README
+- [x] Viết mục cá nhân trong `TEAM.md`
 
 **B**
 - [ ] Chạy `filter.py` lần cuối với verifier cuối, chạy `stats.py`
