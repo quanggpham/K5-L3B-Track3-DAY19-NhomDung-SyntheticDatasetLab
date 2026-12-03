@@ -49,8 +49,10 @@ Chỗ hai phần chạm nhau: **format output trong prompt của B phải đúng
 Dòng cuối prompt của B (copy nguyên văn):
 
 ```
-Suy nghĩ từng bước nếu cần. Dòng cuối cùng chỉ ghi: ANSWER: <số nguyên>
-Chỉ ghi chữ số, không dấu phân cách hàng nghìn, không đơn vị, không số thập phân.
+Trình bày lời giải từng bước, mỗi phép tính một dòng.
+Sau khi giải xong, viết dòng cuối cùng theo đúng mẫu sau (dòng này chỉ chứa nội dung đó):
+ANSWER: <số nguyên>
+Đáp án chỉ gồm chữ số, không dấu phân cách hàng nghìn, không đơn vị, không số thập phân, không in đậm.
 ```
 
 ## Timeline
