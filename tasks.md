@@ -19,7 +19,8 @@ Interface chung chia đôi: `contract_env.py` (A viết, B duyệt) và `contrac
 **`contract_env.py`, A viết:** env và verifier sinh ra và đọc những gì
 
 ```python
-def reset(seed: int) -> dict:                 # {"task_id", "seed", ...dữ liệu task}
+def reset(seed: int) -> dict:                 # {"task_id", "seed", "question", ...dữ liệu task}
+# bắt buộc có "question" (đề bài dạng chữ): build_prompt() của B đọc khoá này
 def verify(task: dict, output: str) -> dict:  # {"pass": bool, "reason": str}
 ```
 
